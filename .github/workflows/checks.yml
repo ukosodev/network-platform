@@ -1,0 +1,25 @@
+name: Build and test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  swift:
+    strategy:
+      matrix:
+        runner: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: swift --version
+      - run: cc -std=c11 -Wall -Wextra -Werror -fsyntax-only -I Sources/LoopbackSockets/include Sources/LoopbackSockets/LoopbackSockets.c
+      - run: swift build
+      - run: swift test
+      - run: swift run network-lab
+      - run: swift run network-lab --no-transform

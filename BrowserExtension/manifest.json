@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Network Lab",
+  "description": "Show browsing requests in your local Network Lab app.",
+  "version": "1.0.0",
+  "permissions": ["storage", "webRequest"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": {
+    "service_worker": "background.js",
+    "scripts": ["background.js"]
+  },
+  "action": {
+    "default_title": "Connect to Network Lab",
+    "default_popup": "connect.html"
+  },
+  "incognito": "not_allowed"
+}

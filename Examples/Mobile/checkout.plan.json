@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "name": "Checkout",
+  "origin": "https://localhost:8443",
+  "link": "networklab-demo://checkout",
+  "networkProfile": "normal",
+  "routeTemplates": ["/orders/{id}"],
+  "mocks": [
+    {
+      "method": "GET",
+      "path": "/settings",
+      "country": "ES",
+      "status": 200,
+      "contentType": "application/json",
+      "body": "{\"country\":\"ES\",\"flags\":{\"checkout\":true}}"
+    }
+  ],
+  "budget": {
+    "maxRequests": 30,
+    "maxResponseBytes": 500000,
+    "maxRequestMilliseconds": 1200
+  }
+}

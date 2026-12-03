@@ -1,0 +1,4 @@
+body { font: 14px system-ui; margin: 16px; width: 258px; color-scheme: light dark; }
+form { display: grid; gap: 8px; }
+input, button { font: inherit; padding: 6px; }
+p { margin: 12px 0; }
